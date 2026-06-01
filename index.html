@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk My Partner Coach</title>
+  
+  <!-- Meta SEO -->
+  <meta name="description" content="Tidak semua keberhasilan bisa diukur, tapi melihat mereka bertumbuh dan tetap saling menjaga adalah bukti bahwa kita pernah melakukan sesuatu yang berarti.">
+  <meta name="keywords" content="romantis, surat cinta, galeri foto, playlist romantis, pasangan">
+  <meta name="author" content="Antigravity">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome untuk Icon Musik dan Ornamen -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Konfigurasi Tailwind Custom (Aksen Pastel) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roseGold: '#B76E79',
+            burgundy: '#6B2D5C',
+            pastelPink: '#FFEFEF',
+            pastelCream: '#FFFDF9',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-pastelCream text-[#5a4a42] relative min-h-screen">
+
+  <!-- Canvas Kelopak Bunga Sakura/Mawar Berguguran (Latar Belakang) -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- ==========================================
+       1. HERO SECTION (Tampilan Penuh Layar)
+       ========================================== -->
+  <section id="hero-section" class="section-transition h-screen w-full flex flex-col justify-center items-center relative z-20 text-center px-4 select-none">
+    <!-- Ornamen Romantis Lembut di Atas -->
+    <div class="mb-4 text-roseGold/60 text-2xl animate-bounce">
+      <i class="fa-solid fa-heart-pulse"></i>
+    </div>
+    
+    <!-- Teks Utama -->
+    <h1 class="font-title text-4xl md:text-6xl lg:text-7xl font-bold text-burgundy mb-6 leading-tight max-w-4xl tracking-wide">
+      Tentang Bunga,Coachee<br>
+      <span class="text-roseGold relative inline-block">
+        dan Sebuah Keberhasilan
+        <span class="absolute left-0 bottom-0 w-full h-[3px] bg-gradient-to-r from-transparent via-roseGold to-transparent"></span>
+      </span>
+    </h1>
+    
+    <!-- Subjudul Puitis -->
+    <p class="font-poetic text-lg md:text-xl text-[#7a6458] mb-12 max-w-2xl font-light italic leading-relaxed">
+      "Tidak semua keberhasilan bisa diukur, tapi melihat mereka bertumbuh dan tetap saling menjaga adalah bukti bahwa kita pernah melakukan sesuatu yang berarti."
+    </p>
+    
+    <!-- Tombol Buka Surat dengan Animasi Denyut Lembut -->
+    <button id="open-btn" class="animate-breathing bg-gradient-to-r from-roseGold to-[#c7828d] hover:from-burgundy hover:to-[#7f396e] text-white font-medium text-lg tracking-wider px-10 py-4 rounded-full shadow-lg hover:shadow-2xl hover:scale-105 transform transition duration-300 flex items-center gap-3 cursor-pointer">
+      <span>Buka Surat</span>
+      <i class="fa-solid fa-envelope-open-text text-xl"></i>
+    </button>
+  </section>
+
+
+  <!-- ==========================================
+       KONTEN UTAMA (Awalnya Tersembunyi)
+       ========================================== -->
+  <main id="content-section" class="section-transition hide-section hidden w-full py-16 px-4 md:px-8 relative z-20 overflow-x-hidden">
+    
+    <!-- ==========================================
+         2. SURAT SECTION (Kartu Surat Elegan)
+         ========================================== -->
+    <section class="max-w-3xl mx-auto mb-24">
+      <!-- Wadah Surat Glassmorphism Premium -->
+      <div class="glass-panel rounded-3xl shadow-2xl p-8 md:p-14 relative overflow-hidden border border-roseGold/20">
+        
+        <!-- Ornamen Sudut Surat Elegan (SVG) -->
+        <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-roseGold/30 rounded-tl-2xl m-4 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-roseGold/30 rounded-tr-2xl m-4 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-roseGold/30 rounded-bl-2xl m-4 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-roseGold/30 rounded-br-2xl m-4 pointer-events-none"></div>
+
+        <!-- Header Surat -->
+        <div class="text-center mb-10">
+          <span class="text-roseGold/80 text-3xl block mb-2"><i class="fa-solid fa-leaf"></i></span>
+          <h2 class="font-title text-3xl md:text-4xl font-semibold text-burgundy tracking-wide inline-block relative warm-underline pb-2">
+            Surat Untuk My Best Partner
+          </h2>
+          <p class="font-poetic text-xs text-[#a08a7f] italic mt-2">Ditulis dengan buru buru hehe</p>
+        </div>
+
+        <!-- Kontainer Teks Surat yang Akan Diketik Otomatis -->
+        <div id="typed-letter-content" class="min-h-[250px] font-poetic text-base md:text-lg leading-relaxed text-[#5a4a42] px-2 md:px-6">
+          <!-- Paragraf surat akan dimasukkan ke sini oleh JavaScript dengan efek mengetik -->
+        </div>
+
+        <!-- Bagian Akhir Surat -->
+        <div class="mt-12 text-right border-t border-roseGold/10 pt-8 pr-4 md:pr-8">
+          <p class="font-poetic text-sm text-[#7a6458] italic mb-2">Muhammad Ariestama Putra</p>
+          <p class="font-title text-2xl font-bold text-burgundy tracking-wide italic">Partner Coach Chantica</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. GALERI FOTO (Mosaik/Grid Polaroid Estetis)
+         ========================================== -->
+    <section class="max-w-5xl mx-auto mb-24 px-2">
+      <!-- Judul Galeri -->
+      <div class="text-center mb-16">
+        <h2 class="font-title text-3xl md:text-4xl font-bold text-burgundy mb-4">
+          Lembar Kenangan Coach 10
+        </h2>
+        <div class="w-16 h-1 bg-roseGold/40 mx-auto rounded-full mb-4"></div>
+        <p class="font-poetic text-[#7a6458] text-sm md:text-base italic max-w-xl mx-auto leading-relaxed">
+          "Setiap detik berharga yang diabadikan, menjaga kehangatan cerita kita agar abadi melampaui waktu."
+        </p>
+      </div>
+
+      <!-- Grid Foto Polaroid Responsif (3-4 Foto) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+        
+        <!-- Polaroid Foto 1 -->
+        <div class="polaroid-card flex flex-col items-center">
+          <div class="w-full aspect-[4/3] overflow-hidden rounded shadow-inner bg-[#ece7df] relative group">
+            <img src="images/Coach 10.jpeg" alt="Partner Coach Terbaik" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+            <!-- Filter Cahaya Hangat Overlay -->
+            <div class="absolute inset-0 bg-roseGold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          </div>
+          <!-- Caption Teks di Bawah Foto -->
+          <div class="mt-4 text-center px-1">
+            <p class="font-poetic text-xs text-roseGold font-semibold mb-1">Mei 2026 🌻</p>
+            <h3 class="font-title text-base font-semibold text-burgundy mb-1">Partner Coach Terbaik</h3>
+            <p class="font-poetic text-[11px] text-[#7a6458] leading-normal italic">
+              "Satu bulan berjalan berdampingan memimpin bagian Coach. Perjalanan penuh kehangatan, tawa, dan cerita indah."
+            </p>
+          </div>
+        </div>
+
+        <!-- Polaroid Foto 2 -->
+        <div class="polaroid-card flex flex-col items-center">
+          <div class="w-full aspect-[4/3] overflow-hidden rounded shadow-inner bg-[#ece7df] relative group">
+            <img src="images/IMG-20260515-WA0052.jpg" alt="Evaluasi Hangat" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+            <div class="absolute inset-0 bg-roseGold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          </div>
+          <div class="mt-4 text-center px-1">
+            <p class="font-poetic text-xs text-roseGold font-semibold mb-1">PLKM 2026 📝</p>
+            <h3 class="font-title text-base font-semibold text-burgundy mb-1">Belajar Bersama</h3>
+            <p class="font-poetic text-[11px] text-[#7a6458] leading-normal italic">
+              "Belajar sambil salah, bingung, ketawa, dan membuktikan bahwa kita bukan cuma selesai bertugas, tapi berhasil!"
+            </p>
+          </div>
+        </div>
+
+        <!-- Polaroid Foto 3 -->
+        <div class="polaroid-card flex flex-col items-center">
+          <div class="w-full aspect-[4/3] overflow-hidden rounded shadow-inner bg-[#ece7df] relative group">
+            <img src="images/IMG-20260508-WA0088.jpg" alt="X-PLOSION Coachee" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+            <div class="absolute inset-0 bg-roseGold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          </div>
+          <div class="mt-4 text-center px-1">
+            <p class="font-poetic text-xs text-roseGold font-semibold mb-1">PLKM 2026 🎒</p>
+            <h3 class="font-title text-base font-semibold text-burgundy mb-1">X-PLOSION Kita</h3>
+            <p class="font-poetic text-[11px] text-[#7a6458] leading-normal italic">
+              "Melihat coachee kita aman kumpul bareng, merasa nyaman cerita hal apa pun, adalah piala terindah bagi seorang coach."
+            </p>
+          </div>
+        </div>
+
+        <!-- Polaroid Foto 4 (Mencocokkan Fun Fact Bule) -->
+        <div class="polaroid-card flex flex-col items-center">
+          <div class="w-full aspect-[4/3] overflow-hidden rounded shadow-inner bg-[#ece7df] relative group">
+            <img src="images/FB_IMG_1780238577596.jpg" alt="Can Waktu Kecil Bule" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+            <div class="absolute inset-0 bg-roseGold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          </div>
+          <div class="mt-4 text-center px-1">
+            <p class="font-poetic text-xs text-roseGold font-semibold mb-1">Foto Kecil Can 😂</p>
+            <h3 class="font-title text-base font-semibold text-burgundy mb-1">Can Si Bule Kecil</h3>
+            <p class="font-poetic text-[11px] text-[#7a6458] leading-normal italic">
+              "Bukan fitnah! Ternyata waktu kecil kayak bule banget ya, kayak anak hasil casting iklan susu luar negeri! Wkwk."
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Grid Foto Ekspansi (Padlet Foto Kenangan Seluruhnya) -->
+      <div id="expanded-gallery" class="hidden grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 transition-all duration-700 ease-in-out opacity-0 transform translate-y-8">
+        <!-- Foto-foto kenangan lainnya akan dimuat di sini secara otomatis oleh JavaScript -->
+      </div>
+
+      <!-- Tombol Akses Seluruh Foto Kenangan (Padlet Foto) -->
+      <div class="text-center mt-12">
+        <button id="toggle-gallery-btn" class="inline-flex items-center gap-2 border-2 border-roseGold hover:bg-roseGold hover:text-white text-roseGold font-semibold px-8 py-3.5 rounded-full shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+          <i class="fa-solid fa-images text-lg"></i>
+          <span id="toggle-gallery-text">Lihat Semua Foto Foto kita</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. TOMBOL KHUSUS (AKSES PROYEK BUNGA)
+         ========================================== -->
+    <section class="max-w-xl mx-auto text-center mb-12">
+      <div class="glass-panel rounded-2xl p-8 border border-roseGold/10 shadow-lg">
+        <span class="text-roseGold text-4xl block mb-4 animate-bounce"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <h3 class="font-title text-2xl font-bold text-burgundy mb-3">Kejutan Kecil Menanti can</h3>
+        <p class="font-poetic text-sm text-[#7a6458] mb-6 leading-relaxed">
+          "Project Ribet yang akang buat, Khusus hanya untuk can . Sentuh tombol di bawah ini untuk memasukinya..."
+        </p>
+        
+        <!-- 
+          PENTING: Menghubungkan langsung ke folder kado-main dan link TikTok eksternal.
+        -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6">
+          <a href="kado-main/index.html" target="_blank" rel="noopener noreferrer" class="shimmer-btn inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-white font-semibold text-base shadow-lg hover:shadow-xl hover:scale-105 transform transition duration-300 cursor-pointer w-full sm:w-auto">
+            <i class="fa-solid fa-seedling text-lg"></i>
+            <span>Lihat Bunga Versi Digitalnya</span>
+          </a>
+          
+          <a href="https://www.tiktok.com/@livbedumb/video/7641351377960111374?is_from_webapp=1&sender_device=pc&web_id=7525831393109771783" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-burgundy to-[#8b3d75] hover:from-roseGold hover:to-burgundy text-white font-semibold text-base shadow-lg hover:shadow-xl hover:scale-105 transform transition duration-300 cursor-pointer w-full sm:w-auto">
+            <i class="fa-brands fa-tiktok text-lg"></i>
+            <span>Chantica Bisa buat ini</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Copyright -->
+    <footer class="text-center text-xs text-[#a08a7f]/60 font-light mt-16 pb-4">
+      <p>&copy; Pengalaman Paling Seru di tahun 2026</p>
+    </footer>
+  </main>
+
+
+  <!-- ==========================================
+       5. WIDGET MUSIK LATAR FLUID & PLAYLIST
+       ========================================== -->
+  <div id="music-widget" class="fixed bottom-6 left-6 z-50 opacity-0 pointer-events-none transition-all duration-1000 select-none">
+    <!-- Panel Glassmorphism Melayang -->
+    <div class="glass-panel px-4 py-3 rounded-full shadow-2xl flex items-center gap-3 border border-roseGold/20 max-w-[260px] md:max-w-[300px]">
+      
+      <!-- Icon Vinyl Piringan Hitam Berputar (Jika Musik Play) -->
+      <div id="music-icon-container" class="w-9 h-9 rounded-full bg-[#f4eade] flex items-center justify-center border border-roseGold/20 relative flex-shrink-0">
+        <i class="fa-solid fa-compact-disc text-roseGold text-xl animate-[spin_4s_linear_infinite]"></i>
+        <!-- Detak Sinyal Musik Halus -->
+        <span class="absolute inset-0 rounded-full border border-roseGold/30 animate-ping opacity-75"></span>
+      </div>
+      
+      <!-- Deskripsi Judul Musik (Scroll Teks Berjalan) -->
+      <div class="overflow-hidden flex-grow flex flex-col justify-center max-w-[130px] md:max-w-[160px]">
+        <span class="text-[10px] text-roseGold uppercase font-bold tracking-wider leading-none">Sedang Memutar:</span>
+        <div class="relative w-full overflow-hidden whitespace-nowrap mt-1">
+          <!-- Judul lagu yang dikontrol oleh JavaScript -->
+          <span id="music-title" class="inline-block font-poetic text-xs text-[#5a4a42] font-semibold animate-[marquee_12s_linear_infinite] pl-[100%]">
+            Biar Chantica Menghayati Membacanya
+          </span>
+        </div>
+      </div>
+      
+      <!-- Tombol Minimalis Play/Pause -->
+      <button id="music-control-btn" class="w-8 h-8 rounded-full bg-gradient-to-r from-roseGold to-[#c7828d] hover:from-burgundy hover:to-[#6b2d5c] text-white flex items-center justify-center shadow-md transform hover:scale-105 transition duration-200 cursor-pointer flex-shrink-0" title="Play/Pause">
+        <i id="play-pause-icon" class="fa-solid fa-play text-xs pl-0.5"></i>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Keyframe CSS Inline Tambahan untuk Marquee Judul Lagu -->
+  <style>
+    @keyframes marquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+  </style>
+
+  <!-- Import Logika Interaksi Script -->
+  <script src="script.js"></script>
+</body>
+</html>
